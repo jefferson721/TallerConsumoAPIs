@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Clima</title>
+</head>
+<body>
+  <h1>Consulta el Clima</h1>
+  <input type="text" id="ciudad" placeholder="Ej: Medellín">
+  <button onclick="buscarClima()">Buscar</button>
+  <div id="resultado"></div>
+
+  <script>
+    async function buscarClima() {
+      const ciudad = document.getElementById('ciudad').value;
+      const apiKey = 'ee9fa7850cb1aecd68c8a7652989ccc1';
+      const url = `https://api.openweathermap.org/data/2.5/weather?q=${ciudad}&appid=${apiKey}&units=metric&lang=es`;
+
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
+        if (data.cod !== 200) {
+          document.getElementById('resultado').innerText = 'Ciudad no encontrada';
+          return;
+        }
+        document.getElementById('resultado').innerHTML = `
+          <h2>${data.name}</h2>
+          <p>Temperatura: ${data.main.temp} °C</p>
+          <p>Clima: ${data.weather[0].description}</p>
+        `;
+      } catch (error) {
+        document.getElementById('resultado').innerText = 'Error al consultar el clima';
+      }
+    }
+  </script>
+</body>
+</html>

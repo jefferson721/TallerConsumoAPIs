@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Pokédex</title>
+</head>
+<body>
+  <h1>Buscar Pokémon</h1>
+  <input type="text" id="pokemon" placeholder="Ej: pikachu">
+  <button onclick="buscarPokemon()">Buscar</button>
+  <div id="pokedex"></div>
+
+  <script>
+    async function buscarPokemon() {
+      const nombre = document.getElementById('pokemon').value.toLowerCase();
+      const url = `https://pokeapi.co/api/v2/pokemon/${nombre}`;
+
+      try {
+        const res = await fetch(url);
+        if (!res.ok) {
+          throw new Error('Pokémon no encontrado');
+        }
+        const data = await res.json();
+        document.getElementById('pokedex').innerHTML = `
+          <h2>${data.name.toUpperCase()}</h2>
+          <img src="${data.sprites.front_default}" alt="${data.name}">
+          <p>Altura: ${data.height}</p>
+          <p>Peso: ${data.weight}</p>
+          <p>Habilidades: ${data.abilities.map(a => a.ability.name).join(', ')}</p>
+        `;
+      } catch (error) {
+        document.getElementById('pokedex').innerText = 'Pokémon no encontrado';
+      }
+    }
+  </script>
+</body>
+</html>
